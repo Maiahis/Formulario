@@ -1,0 +1,133 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #a7a7af;
+    transition: background 0.3s ease;
+}
+
+.form-container {
+    width: 90%;
+    max-width: 400px;
+    padding: 30px;
+    background-color: #c5a2b3;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: 1px solid #ddd;
+}
+
+h2 {
+    text-align: center;
+    margin-top: 0;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+/* VALIDACIONES VISUALES  */
+input:focus:invalid {
+    border: 2px solid #e74c3c;
+}
+
+input:focus:valid {
+    border: 2px solid #2ecc71;
+}
+
+/* --- BOTONES --- */
+.submit-btn {
+    width: 100%;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 0.65rem;
+      padding: 0.9rem 1.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+}
+.submit-btn:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px var(--shadow);
+}
+.submit-btn:active {
+      transform: translateY(0);
+}
+    
+
+.style-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.btn-style {
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    text-transform: uppercase;
+    border: 1px solid #333;
+    justify-content: center;
+}
+
+.btn-normal-label { background: #e0e0e0; color: #333; }
+.btn-contrast-label { background: #4e0929; color: #fff; }
+
+
+
+
+
+#style-normal, #style-high-contrast {
+    display: none;
+}
+
+
+
+#style-high-contrast:checked ~ .form-container {
+    background-color: #3c173d;
+    color: #ffffff;
+    border: 4px solid #fff;
+}
+
+#style-high-contrast:checked ~ .form-container input,
+#style-high-contrast:checked ~ .form-container select {
+    background-color: #000;
+    color: #ddad29; 
+    border: 2px solid #ffff00;
+    font-size: 1.1rem;
+}
+
+#style-high-contrast:checked ~ .form-container .btn-submit {
+    background-color: #ffff00;
+    color: #000;
+}
+
+#style-high-contrast:checked ~ body {
+    background-color: #1a1a1a;
+}
